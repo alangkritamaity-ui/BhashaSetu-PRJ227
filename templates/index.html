@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>BhashaBridge Edu</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <h1>BhashaBridge <span>Edu</span></h1>
+    <p>Learn without language barriers</p>
+</header>
+
+<main>
+    <section class="card">
+        <h2>1. Text Translator</h2>
+
+        <label>Translate from</label>
+        <select id="source">
+            {% for code, name in languages.items() %}
+            <option value="{{ code }}">{{ name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Translate to</label>
+        <select id="target">
+            {% for code, name in languages.items() %}
+            {% if code != 'auto' %}
+            <option value="{{ code }}"
+                {% if code == 'kn' %}selected{% endif %}>
+                {{ name }}
+            </option>
+            {% endif %}
+            {% endfor %}
+        </select>
+
+        <textarea id="sourceText"
+            placeholder="Enter your text here..."></textarea>
+
+        <button id="translateBtn">Translate</button>
+
+        <h3>Translated Text</h3>
+        <textarea id="translatedText"
+            readonly placeholder="Translation appears here..."></textarea>
+
+        <button id="copyBtn">Copy Translation</button>
+        <button id="speakBtn">Read Aloud</button>
+        <p id="textStatus"></p>
+    </section>
+
+    <section class="card">
+        <h2>2. Document Translation</h2>
+
+        <p>Upload TXT, PDF or Word DOCX files.</p>
+
+        <input type="file" id="documentFile"
+               accept=".txt,.pdf,.docx">
+
+        <button id="fileBtn">Upload and Translate</button>
+        <p id="fileStatus"></p>
+
+        <h3>Original Document Text</h3>
+        <textarea id="fileOriginal" readonly></textarea>
+
+        <h3>Translated Document</h3>
+        <textarea id="fileTranslated" readonly></textarea>
+
+        <button id="downloadBtn">Download Translation</button>
+    </section>
+
+    <section class="card">
+        <h2>3. AI Image Recognition</h2>
+
+        <p>Upload an image to identify its likely contents.</p>
+
+        <input type="file" id="imageFile"
+               accept="image/png,image/jpeg,image/webp">
+
+        <img id="preview" alt="Image preview" hidden>
+
+        <button id="classifyBtn">Identify Image</button>
+
+        <p id="imageStatus"></p>
+        <div id="imageResult"></div>
+    </section>
+</main>
+
+<footer>
+    BhashaBridge Edu | Student Project
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

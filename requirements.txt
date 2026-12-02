@@ -1,0 +1,7 @@
+Flask
+deep-translator
+Pillow
+transformers
+torch
+pypdf
+python-docx
